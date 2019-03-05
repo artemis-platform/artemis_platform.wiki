@@ -168,3 +168,7 @@ If the permission check succeeds, the function passed in as the third argument i
 If the permission check fails, a GraphQL error message is returned with the message `Unauthorized User`.
 
 **Note**: In addition to `authorize` which checks for one permissions, there is also `authorize_any` and `authorize_all` which check for multiple permissions.
+
+## Discussion
+
+Thoughts? Feedback? View [the discussion thread](https://github.com/chrislaskey/artemis_platform/issues/12) for this pattern.
