@@ -99,6 +99,8 @@ execute("""
 
 ### Search Helpers
 
+#### Functions
+
 Helper functions are defined in `Artemis.Helpers.Search`.
 
 These make it so adding a support for a search query can be done with a single addition of `search_filter`:
@@ -117,7 +119,9 @@ The `search_filter` function takes an existing Ecto query and a set of params. I
 - Splits the query into separate words
 - Adds a search query for each word
 
-The helpers module also defines some short-hand macros to make querying Postgres Full Text Search values easier:
+#### Macros
+
+Helper macros are also created to make ad-hoc querying Postgres Full Text Search values easier:
 
 ```
 to_tsquery(query)
