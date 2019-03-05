@@ -2,7 +2,7 @@
 
 Access control is managed by checking a User's Permissions. A User has Permissions through their associated Role(s).
 
-Authorization is done at the endpoints. Wrap existing logic in provided functions and define which permission(s) are needed:
+Authorization is done at the endpoints. Wrap existing logic in provided functions and define which permission(s) are needed. Appropriate error responses are handled automatically:
 
 ```diff
 + authorize(conn, "users:create", fn () ->
@@ -10,7 +10,6 @@ Authorization is done at the endpoints. Wrap existing logic in provided function
 + end)
 ```
 
-Appropriate error responses are handled automatically.
 
 ## Pattern Overview
 
