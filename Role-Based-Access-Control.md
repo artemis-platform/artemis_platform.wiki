@@ -10,7 +10,6 @@ Authorization is done at the endpoints. Wrap existing logic in provided function
 + end)
 ```
 
-
 ## Pattern Overview
 
 The role-based access control pattern uses three core concepts:
@@ -80,7 +79,7 @@ The downsides of this pattern is:
 
 Let's break down how this pattern is implemented in code.
 
-### Authorization
+### Core Logic
 
 > App: artemis
 
@@ -141,3 +140,33 @@ If the permission check fails, the `render_forbidden` function is executed, whic
 ### Authorization (API)
 
 > App: artemis_api
+
+In the API application, authorization is done in the GraphQL resolver. Given a standard response:
+
+```elixir
+def list(params, context) do
+  {:ok, ListUsers.call(params)}
+end
+```
+
+Authorization is added by wrapping the existing logic in an `authorize` function. It takes three arguments:
+
+1. `context` which is used to pull out the current user and its permissions
+2. required permission(s)
+3. a function to execute if the permission(s) check passes
+
+An implementation of the pattern looks like:
+
+```diff
+def list(params, context) do
++  authorize context, "users:list", fn () ->
+    {:ok, ListUsers.call(params)}
++  end
+end
+```
+
+If the permission check succeeds, the function passed in as the third argument is executed and the page is rendered.
+
+If the permission check fails, a GraphQL error message is returned with the message `Unauthorized User`.
+
+**Note**: In addition to `authorize` which checks for one permissions, there is also `authorize_any` and `authorize_all` which check for multiple permissions.
