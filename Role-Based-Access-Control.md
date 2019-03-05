@@ -1,8 +1,6 @@
-## High Level
-
 ## The Pattern
 
-The access control pattern uses three pieces:
+The role-based access control pattern uses three core concepts:
 
 - Users
 - Roles
@@ -21,9 +19,9 @@ The key to the pattern is:
 
 In other words, when authorizing an action the users's permissions are checked, never the user's roles.
 
-### Example
+### A Concrete Example
 
-Let's visualize this with a concrete example:
+Let's visualize the pattern with the following example:
 
 ```
 1. The `Staff` Role has the permissions:
@@ -38,7 +36,7 @@ Let's visualize this with a concrete example:
   - customers:delete
 ```
 
-If a User had both roles, then the associated permissions would be the combination of both:
+The Permissions of a User associated with both Roles would be a combination of both:
 
 ```
 - clouds:list
@@ -49,7 +47,7 @@ If a User had both roles, then the associated permissions would be the combinati
 - customers:delete
 ```
 
-From an access control standpoint, when the User tries to access the Customer List page it verifies if the user has a `customers:list` Permission. It does not matter which Role(s) granted the permission.
+From an access control standpoint, when the User tries to access the Customer List page it verifies if the user has a `customers:list` Permission. It does not matter which of the User's Role(s) granted the Permission, only that the Permission exists.
 
 ## Value Proposition
 
@@ -63,13 +61,37 @@ The value of this access control pattern is:
 
 The downsides of this pattern is:
 
-- There is more to manage. The overhead of managing users, roles, and permissions is higher than in other access control patterns. However, this can be mitigated in part by smart Web and API patterns to make managing changes faster and more intuitive.
+- There is more to manage. The overhead of managing users, roles, and permissions is higher than in other access control patterns. However, this can be mitigated in part by Web and API patterns to make managing changes faster and more intuitive.
+
+## Implementation
+
+Let's break down how this pattern is implemented in code.
 
 ### Authorization
 
-- User Access library in `Artemis`
+> App: artemis
+
+The core application logic lies in `apps/artemis`. There the database, migrations, and schema files are defined for:
+
+- Users
+- Roles
+- Permissions
+
+It also defines Contexts for other applications can use to list / show / create / update / delete records without exposing any implementation details about the database or how the data is stored.
+
+- User Contexts
+- Role Contexts
+- Permission Contexts
+
+In addition, the `Artemis.UserAccess` module defines the core code for checking if a user has the required permission(s).
+
+- User Access Module
+
+Each application endpoint builds on top of these core resources to define their own authorization checks. These are outlined below.
 
 ### Authorization (Web)
+
+> App: artemis_web
 
 In the web application, authorization is done in the controller for each action. Given a standard controller index action:
 
@@ -103,3 +125,4 @@ If the permission check fails, the `render_forbidden` function is executed, whic
 
 ### Authorization (API)
 
+> App: artemis_api
