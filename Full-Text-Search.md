@@ -26,7 +26,7 @@ The value of this pattern is:
 
 The downsides of this pattern are:
 
-- Full Text Search has some inherent design limitations, namely:
+- Inherent design limitations of Full Text Search:
   - Limited support for phrases. Multi-word phrases are broken down into individual words, which are searched separately. This means word order is not guaranteed.
   - Limited support for partial searches. Partial searches only return results if the search value starts a word. Any search values for the middle or end of words will not return results. Can be mitigated by pairing with a combination of Trigram search and LIKE statements.
 
