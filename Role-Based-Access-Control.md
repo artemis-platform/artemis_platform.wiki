@@ -1,4 +1,4 @@
-## The Pattern
+## Pattern Overview
 
 The role-based access control pattern uses three core concepts:
 
