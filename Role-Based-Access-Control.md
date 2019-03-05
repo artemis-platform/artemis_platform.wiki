@@ -1,3 +1,17 @@
+## Short Summary
+
+Access control is managed by checking a User's Permissions. A User has Permissions through their associated Role(s).
+
+Authorization is done at the endpoints. Wrap existing logic in provided functions and define which permission(s) are needed:
+
+```diff
++ authorize(conn, "users:create", fn () ->
+  existing logic
++ end)
+```
+
+Appropriate error responses are handled automatically.
+
 ## Pattern Overview
 
 The role-based access control pattern uses three core concepts:
