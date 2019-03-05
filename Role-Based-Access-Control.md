@@ -71,7 +71,7 @@ The value of this access control pattern is:
 
 - Permissions can be simple to start. As the application's complexity grows, permissions can scale with it to become increasingly granular. It's important to be able to use the same access control pattern as the application grows without becoming limited by it or having to rewrite it from the ground up. 
 
-The downsides of this pattern is:
+The downsides of this pattern are:
 
 - There is more to manage. The overhead of managing users, roles, and permissions is higher than in other access control patterns. However, this can be mitigated in part by Web and API patterns to make managing changes faster and more intuitive.
 
