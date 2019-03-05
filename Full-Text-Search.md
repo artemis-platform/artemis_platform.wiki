@@ -17,10 +17,8 @@ Requires a [single ecto migration](https://github.com/chrislaskey/artemis_platfo
 PostgreSQL natively supports Full Text Search. Using an Ecto migration the following behaviours are defined:
 
 1. A new `tsv_search` column and index is added to each table that will support search.
-2. Coalesce function is created. This is where a custom subset of searchable columns in the table are defined.
-3. PostgreSQL triggers defined to call the coalesce function and update the `tsv_search` value whenever a new row is inserted or updated.
-
-
+2. A PostgreSQL Coalesce function is created, which defines the custom list of table columns that should be searchable.
+3. A PostgreSQL Trigger is defined to call the coalesce function and update the `tsv_search` value whenever a new row is inserted or updated.
 
 ## Value Proposition
 
