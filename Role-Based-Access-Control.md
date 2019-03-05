@@ -71,7 +71,9 @@ Let's break down how this pattern is implemented in code.
 
 > App: artemis
 
-The core application logic lies in `apps/artemis`. There the database, migrations, and schema files are defined for:
+The core application logic lies in `apps/artemis`.
+
+The database migrations and schema files are defined for:
 
 - Users
 - Roles
