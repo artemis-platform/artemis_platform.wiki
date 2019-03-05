@@ -5,16 +5,22 @@ Full Text Search is included on all resources by default. It uses PostgreSQL's n
 Requires a [single ecto migration](https://github.com/chrislaskey/artemis_platform/blob/master/apps/artemis/priv/repo/migrations/20190225231727_create_search_triggers.exs) to add to a new resource. Search for results with a single function call:
 
 ```diff
-  params = %{query: "search-value"}
+  import Artemis.Helpers.Search
 
   User
-+ |> search_filter(params)
++ |> search_filter(%{query: "search-value"})
   |> Repo.all()
 ```
 
 ## Pattern Overview
 
-PostgreSQL has native support for Full Text Search. 
+PostgreSQL natively supports Full Text Search. Using an Ecto migration the following behaviours are defined:
+
+1. A new `tsv_search` column and index is added to each table that will support search.
+2. Coalesce function is created. This is where a custom subset of searchable columns in the table are defined.
+3. PostgreSQL triggers defined to call the coalesce function and update the `tsv_search` value whenever a new row is inserted or updated.
+
+
 
 ## Value Proposition
 
@@ -91,4 +97,31 @@ execute("""
   CREATE TRIGGER tsvectorupdate BEFORE INSERT OR UPDATE
   ON users FOR EACH ROW EXECUTE PROCEDURE create_search_data_users();
 """)
+```
+
+### Search Helpers
+
+Helper functions are defined in `Artemis.Helpers.Search`.
+
+These make it so adding a support for a search query can be done with a single addition of `search_filter`:
+
+```diff
+  import Artemis.Helpers.Search
+
+  User
++ |> search_filter(%{query: "search-value"})
+  |> Repo.all()
+```
+
+The `search_filter` function takes an existing Ecto query and a set of params. It:
+
+- Verifies the `query` key is set in the params
+- Splits the query into separate words
+- Adds a search query for each word
+
+The helpers module also defines some short-hand macros to make querying Postgres Full Text Search values easier:
+
+```
+to_tsquery(query)
+ts_rank_cd(tsv, query)
 ```
