@@ -2,7 +2,7 @@
 
 Full Text Search is included on all resources by default. It uses PostgreSQL's native support.
 
-Requires a [single ecto migration](https://github.com/chrislaskey/artemis_platform/blob/master/apps/artemis/priv/repo/migrations/20190225231727_create_search_triggers.exs) to add to a new resource. Search for results with a single function call:
+New tables can be added with a [single ecto migration](https://github.com/chrislaskey/artemis_platform/blob/master/apps/artemis/priv/repo/migrations/20190225231727_create_search_triggers.exs). Search for results with a single function call:
 
 ```diff
   import Artemis.Helpers.Search
