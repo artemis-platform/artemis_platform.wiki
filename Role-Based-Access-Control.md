@@ -77,8 +77,6 @@ The downsides of this pattern is:
 
 ## Implementation
 
-Let's break down how this pattern is implemented in code.
-
 ### Core Logic
 
 > App: artemis
