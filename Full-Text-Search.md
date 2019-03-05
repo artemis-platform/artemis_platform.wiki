@@ -127,3 +127,7 @@ Helper macros are also created to make ad-hoc querying Postgres Full Text Search
 to_tsquery(query)
 ts_rank_cd(tsv, query)
 ```
+
+## Discussion
+
+Thoughts? Feedback? View [the discussion thread](https://github.com/chrislaskey/artemis_platform/issues/13) for this pattern.
