@@ -10,6 +10,13 @@ Authorization is done at the endpoints. Wrap existing logic in provided function
 + end)
 ```
 
+## Contributors
+
+| Name | GitHub |
+| ---- | ------ |
+| Chris Laskey  | [@chrislaskey](https://github.com/chrislaskey) |
+| Wes | [@yourFriendWes](https://github.com/yourFriendWes) |
+
 ## Pattern Overview
 
 The role-based access control pattern uses three core concepts:
