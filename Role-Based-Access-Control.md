@@ -15,7 +15,7 @@ Authorization is done at the endpoints. Wrap existing logic in provided function
 | Name | GitHub |
 | ---- | ------ |
 | Chris Laskey  | [@chrislaskey](https://github.com/chrislaskey) |
-| Hailey | [@yourFriendWes](https://github.com/yourFriendWes) |
+| Hailey Willis | [@yourFriendWes](https://github.com/yourFriendWes) |
 
 ## Pattern Overview
 
