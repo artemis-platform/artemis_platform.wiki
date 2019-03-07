@@ -12,6 +12,13 @@ New tables can be added with a [single ecto migration](https://github.com/chrisl
   |> Repo.all()
 ```
 
+## Contributors
+
+| Name | GitHub |
+| ---- | ------ |
+| Chris Laskey  | [@chrislaskey](https://github.com/chrislaskey) |
+| Jack Hefner III | [@jmhthethird](https://github.com/jmhthethird) |
+
 ## Pattern Overview
 
 PostgreSQL natively supports Full Text Search. Using an Ecto migration the following behaviours are defined:
