@@ -1,0 +1,45 @@
+# General Architecture
+
+Artemis is built on [Elixir]() and [Phoenix]() and uses an [umbrella application architecture](https://8thlight.com/blog/georgina-mcfadyen/2017/05/01/elixir-umbrella-projects.html).
+
+```
+apps
+|- artemis
+|- artemis_api
+|- artemis_log
+|- artemis_pubsub
+|- artemis_web
+\- release_manager
+```
+
+### `artemis` Application
+
+Core business logic and database. Exposes generic `Contexts` other applications can use to interact with data resources like:
+
+```
+ListCustomers
+CreateCustomer
+ShowCustomer
+UpdateCustomer
+DeleteCustomer
+```
+
+Other applications can use these to read and write data. Other applications should **never** interact with the database directly using `Artemis.Repo` or `Ecto.Query` calls.
+
+It also contains all data synchronizers with external data sources like PagerDuty and ServiceNow.
+
+### `artemis_pubsub` Application
+
+A simple application uses to publish events across the umbrella application. Allows each individual application to be decoupled by broadcasting events other applications can subscribe to. Uses Phoenix PubSub.
+
+### `artemis_log` Application
+
+A dedicated application that listens for all auditable events and captures them in a dedicated database. Decouples audit information from the primary application in the `artemis`, allowing it to be have separate backup, archival, and storage policies than the rest of the application.
+
+### `artemis_web` Application
+
+A web endpoint for the application. Handles user authentication using OAuth2 authorization code flows.
+
+### `artemis_api` Application
+
+A GraphQL API endpoint. Handles user authentication using either existing OAuth2 token (from Web endpoint) or client credentials passed in a HTTP request header.
