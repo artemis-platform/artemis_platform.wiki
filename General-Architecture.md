@@ -1,4 +1,4 @@
-Artemis is built on [Elixir](https://elixir-lang.org/) and [Phoenix](https://phoenixframework.org/) and uses an [umbrella application architecture](https://8thlight.com/blog/georgina-mcfadyen/2017/05/01/elixir-umbrella-projects.html). The umbrella project contains the following applications:
+Artemis is built on [Elixir](https://elixir-lang.org/) and [Phoenix](https://phoenixframework.org/) and uses an [umbrella application architecture](https://8thlight.com/blog/georgina-mcfadyen/2017/05/01/elixir-umbrella-projects.html). The parent umbrella project contains the applications:
 
 ```
 apps
