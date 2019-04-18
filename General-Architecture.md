@@ -1,5 +1,3 @@
-# General Architecture
-
 Artemis is built on [Elixir]() and [Phoenix]() and uses an [umbrella application architecture](https://8thlight.com/blog/georgina-mcfadyen/2017/05/01/elixir-umbrella-projects.html). It contains the following applications:
 
 ```
